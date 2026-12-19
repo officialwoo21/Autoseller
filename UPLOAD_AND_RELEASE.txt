@@ -1,0 +1,27 @@
+AutoSeller GitHub 자동 업데이트 연결 - 추가 파일 1개
+
+현재 저장소에는 AutoSeller_Pro 폴더만 올라가 있고, 자동 배포 workflow(.github/workflows/release.yml)가 없습니다.
+이 ZIP 안의 .github 폴더를 저장소 최상위(main 브랜치)에 추가해야 합니다.
+
+1) https://github.com/officialwoo21/Autoseller 접속
+2) Add file -> Upload files
+3) 이 압축을 푼 폴더 안의 .github 폴더를 업로드합니다.
+   최종 경로가 반드시 저장소 최상위의 .github/workflows/release.yml 이어야 합니다.
+   AutoSeller_Pro/.github/... 안에 넣으면 안 됩니다.
+4) Commit changes
+5) 저장소 상단 Actions 탭에서 'Build and publish AutoSeller release' workflow가 보이는지 확인
+6) 첫 릴리스는 저장소의 AutoSeller_Pro/version.txt가 0.2.0인지 확인하고,
+   Releases -> Draft a new release -> 태그 v0.2.0 생성 -> Target main -> Publish release.
+   태그가 workflow가 포함된 main 커밋을 가리켜야 합니다.
+7) Actions가 실행되어 성공하면 Releases에 AutoSeller_Release.zip과
+   AutoSeller_Release.zip.sha256가 첨부됩니다.
+
+앱 업데이트 확인 주소:
+https://api.github.com/repos/officialwoo21/Autoseller/releases/latest
+
+주의:
+- 현재 앱 코드(updater.py)는 위 릴리스의 AutoSeller_Release.zip 및 SHA-256을 내려받는 구조입니다.
+- 공개 릴리스가 생성되기 전까지 앱은 업데이트를 받을 수 없습니다.
+- 다음 버전 배포 시 AutoSeller_Pro/version.txt를 예: 0.2.1로 올리고,
+  코드와 함께 커밋한 뒤 해당 커밋에 v0.2.1 태그로 Release를 게시하면 됩니다.
+- GitHub 계정 비밀번호나 Personal Access Token을 누구에게도 보내지 마세요.
