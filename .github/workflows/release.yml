@@ -11,18 +11,18 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Build AutoSeller package
+      - name: Build update package
         run: |
           zip -r AutoSeller_Release.zip AutoSeller_Pro
+          sha256sum AutoSeller_Release.zip > AutoSeller_Release.zip.sha256
 
-      - name: Publish GitHub Release
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           name: AutoSeller ${{ github.ref_name }}
-          generate_release_notes: true
-          files: AutoSeller_Release.zip
+          files: |
+            AutoSeller_Release.zip
+            AutoSeller_Release.zip.sha256
