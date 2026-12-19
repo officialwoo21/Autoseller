@@ -1,0 +1,28 @@
+name: Build and publish AutoSeller release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build AutoSeller package
+        run: |
+          zip -r AutoSeller_Release.zip AutoSeller_Pro
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AutoSeller ${{ github.ref_name }}
+          generate_release_notes: true
+          files: AutoSeller_Release.zip
